@@ -69,24 +69,6 @@ também funciona offline depois que o modelo foi baixado uma vez.
 
 Instalado, ele abre pelo ícone, em tela cheia, igual a um aplicativo.
 
-## 🚀 Como publicar no GitHub Pages
-
-1. Crie um repositório novo e público no GitHub (por exemplo,
-   `app-de-musica`).
-2. Envie **todos os arquivos desta pasta** para a raiz do repositório:
-   `index.html`, `manifest.webmanifest`, `sw.js`, `icon-192.png`,
-   `icon-512.png`, `apple-touch-icon.png` e este `README.md`
-   (**Add file → Upload files → Commit changes**).
-3. No repositório, abra **Settings → Pages** e, em *Build and
-   deployment*, escolha **Deploy from a branch**, branch `main` e pasta
-   `/ (root)`. Salve.
-4. Em 1–2 minutos o app estará no ar em
-   `https://SEU-USUARIO.github.io/app-de-musica/` — é esse link que você
-   divulga. Para atualizar, basta subir os arquivos novos por cima.
-
-O app funciona em subpasta do GitHub Pages (todos os caminhos são
-relativos) e não precisa de nenhuma configuração extra.
-
 ## 🛠️ Tecnologia
 
 - HTML/CSS/JavaScript em um único `index.html` (sem build para publicar)
