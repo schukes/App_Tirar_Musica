@@ -69,6 +69,7 @@ também funciona offline depois que o modelo foi baixado uma vez.
 
 ## 📲 Como instalar
 
+- **Acesso direto no site:** https://schukes.github.io/App_Tirar_Musica/
 - **Android / computador (Chrome, Edge):** abra o site e toque no botão
   **“Instalar app”** na tela inicial do app (ou no ícone de instalação
   na barra de endereço).
