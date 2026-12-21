@@ -1,414 +1,122 @@
-# Escala de Músicos — versão 2.7.4
+# App de Música Multi-instrumento 🎵
 
-Aplicativo de escalas para celular e computador. **Músico não tem login
-nem senha**: seleciona o nome uma vez (fica gravado no aparelho) e, nas
-próximas aberturas, já vê as próprias escalas (data, culto, ministério,
-instrumento e equipe completa), com opção de trocar de músico, ver
-todas as escalas e adicionar direto ao Google Agenda. Músico só
-visualiza: sem confirmar presença, sem pedir troca, sem copiar escala
-e sem ver alertas — isso é só do admin. **Login e senha são só do admin** (no site público, e-mail e senha do
-Supabase), que monta e aprova as escalas. **Não existe criar admin pelo
-site**: conta de admin nasce só no painel do Supabase, criada pelo dono
-do projeto. WhatsApp e e-mail dos músicos ficam ocultos para todo mundo,
-menos o admin.
+Um app de estudo musical que roda direto no navegador — no celular e no
+computador — e pode ser **instalado na tela inicial** como um aplicativo
+(PWA), sem loja de aplicativos e sem conta.
 
-Já vem com os dados completos da planilha: os 26 músicos cadastrados
-(categoria, instrumentos que tocam, ministérios e disponibilidade por
-semana do mês — 1º a 5º sábado/domingo), as 44 escalas de out/2026 a
-jan/2027 (Freedom, Louvor Domingo, Orquestra e Geral, incluindo Guitarra 2
-e Voz 1–8) e padrões reutilizáveis de cada ministério. **Todos os
-convidados** (Alison, Dimmy, Eliasafe, Jhony, Samuel (Glaucio), Zabdiel
-e quem mais for cadastrado) levam só a **etiqueta amarela
-"Convidado"** — nome, cartão, avatar e borda iguais aos dos músicos
-locais — e aparecem separados deles.
+São dois modos, num menu simples:
 
-O app confere as regras da planilha em cada escala (alertas só para o
-admin, ao criar/revisar a agenda): músico duplicado em
-dois instrumentos, fora do ministério, indisponível
-naquela semana do mês e escala sem músicos — mostrando ✅ Regular quando
-está tudo certo. Além disso, confere instrumento × músico e o horário
-especial por dia da semana (ex.: Gabriel Fialho só após 18h no sábado;
-domingo normal). Aviso que estiver certo para uma data pode ser ignorado
-só naquela escala, com motivo e registro, sem apagar a regra.
+## 📚 Aprender
 
-## Novo na 2.7.4 — segurança do admin
+Sessão de estudo montada pelo seu instrumento (**piano, violão de aço,
+violão de nylon, contrabaixo ou bateria**), seu nível e o tempo que você
+tem. Cada sessão combina:
 
-- **Ninguém vira admin abrindo o link.** No site público sumiu a tela de
-  criar admin/senha: visitante só visualiza as escalas aprovadas, sem
-  login, e a Área do admin pede **e-mail e senha do Supabase**.
-- **Conta de admin nasce só no Supabase** (Authentication → Users),
-  criada pelo dono do projeto. O papel (`admin`/`super_admin`) é
-  conferido no banco: escrita só de admin autenticado (RLS) e leitura
-  pública só de escala aprovada. Usuário novo entra **sem** papel de
-  admin; outro admin só ganha papel pela mão do **super admin**
-  (Admin → Cadastro → Acessos).
-- **Admin local só em modo local de verdade:** abrindo o arquivo no
-  computador (ou localhost) e **sem banco conectado**. Ele não publica
-  nada e nunca escreve no Supabase. Com o banco conectado, vale só o
-  login do Supabase.
-- **Para o músico ver atualizado sem conectar nada:** antes de subir no
-  GitHub, cole a Project URL e a chave **publicável** (anon public) na
-  linha `SUPABASE_PUBLICO` do `index.html` (ou use o botão **Copiar
-  linha SUPABASE_PUBLICO** em Admin → Backup do banco). Essa chave é
-  pública por design — ela só lê escala aprovada. A chave
-  secreta/`service_role` nunca vai no site, e o app recusa.
-- Rode o `supabase.sql` novo uma vez (só ajusta papéis/RLS, não apaga
-  escalas) e confira **versão 2.7.4** no rodapé depois de subir.
+- **Técnica** do instrumento
+- **Leitura de partitura** (claves de sol e de fá)
+- **Campo harmônico** com círculo de quintas interativo
+- **Escalas e arpejos**
+- **Ritmo** e **metrônomo**
+- **Treino de ouvido** (intervalos e acordes)
+- **Repertório e revisão**, com progresso salvo no aparelho
 
-## Novo na 2.7.3
+## 🎧 Tirar Música
 
-- **Painel do admin lado a lado:** as 4 seções (**Métricas, Eventos,
-  Cadastro e Backup do banco**) agora ficam como abas numa linha só no
-  topo, e o conteúdo da aba escolhida aparece embaixo (uma por vez).
-  No celular as 4 continuam lado a lado, com o ícone em cima do nome.
-  Mesma ordem e mesmo conteúdo; as subseções de Eventos e Cadastro
-  seguem minimizadas, uma embaixo da outra. O painel abre em Métricas.
+Envie uma música do seu aparelho e ela abre **separada em faixas** —
+bateria, guitarra/violão, teclado, baixo, voz e outros — para você
+estudar cada instrumento:
 
-## Novo na 2.7.2
+- Separação por **IA (HTDemucs, 6 faixas)** rodando **no seu aparelho**,
+  identificando cada instrumento pelo timbre. Na primeira separação o
+  modelo (cerca de **136 MB**) é baixado uma vez — melhor no Wi-Fi — e
+  fica em cache. Se o aparelho não aguentar, entra um **modo espectral
+  aproximado**, sempre rotulado na tela com o motivo (e, quando a IA
+  roda, a tela mostra se foi via WebGPU ou WASM/CPU).
+- **Volume de cada faixa ajustado** ao fim da separação (normalização
+  por faixa com teto de pico), para o instrumento isolado ser audível.
+- **Mixer** por faixa: volume (até 2×), pan, mute e solo — o **solo
+  reforça a faixa** para você ouvir o instrumento isolado
+- **Tom e BPM** estimados, **acorde anterior / atual / próximo**
+  sincronizados com a reprodução e guiados pelo campo harmônico
+  (acorde incerto vem sinalizado, com botão de reanálise)
+- **Círculo de quintas interativo** destacando o campo harmônico e o
+  acorde que está tocando
+- **Cifra editável** no estilo cifra + letra, com acordes sobre as
+  sílabas, destaque sincronizado, rolagem automática, colar/editar a
+  letra e **transposição**
+- **Loop A–B**, controle de **velocidade**, **gravação do seu
+  instrumento junto** pelo microfone e **exportação em WAV** da mix ou
+  das faixas
+- **Biblioteca** das suas músicas, com opção de excluir
 
-- **Primeiro acesso/login do admin alinhado:** cartão centrado, colunas
-  iguais e rótulos numa linha só (nome × e-mail e criar × confirmar
-  senha lado a lado, sem campo torto).
-- **Nomes de culto com recorrência completa** (Cadastro → Nomes de
-  culto → **Quando acontece**): qualquer data; todo sábado/domingo;
-  1º, 2º, 3º, 4º, 5º e último domingo do mês; 1º–5º e último sábado
-  do mês; último dia do ano (Virada, 31/12); primeiro dia do ano
-  (01/01); data fixa todo ano (dia/mês); e dia da semana específico.
-- **Sugestão pela regra mais específica:** ao criar a escala (manual ou
-  automática), o nome vem pela data — 31/12 é Virada, 1º domingo é
-  Ceia, 2º domingo é o que estiver cadastrado para ele, e assim por
-  diante. Padrões: Jovens todo sábado, Domingo todo domingo, Ceia no
-  1º domingo e Virada no último dia do ano (cadastro antigo da Virada
-  em "qualquer data" é ajustado sozinho).
+## 🔒 Suas músicas ficam no seu aparelho
 
-## Novo na 2.7.1
+Não há servidor nem cadastro: biblioteca, cifra, progresso e lições
+ficam salvos **só no aparelho de cada pessoa** (IndexedDB do
+navegador). Nada é enviado para lugar nenhum. Use arquivos que você tem
+direito de usar para estudo.
 
-- **Sem textos explicativos nas telas:** saíram observações, rodapés
-  explicativos e blocos "como funciona" do app inteiro. Ficaram só
-  rótulos curtos e alertas necessários.
-- **Ajuda só em balão:** pare o mouse sobre um ícone/botão (no celular,
-  toque longo) e aparece a explicação curta. Onde precisa, há um
-  ícone **?** discreto com o mesmo balão.
+Depois da primeira visita, o app **abre offline**. A separação por IA
+também funciona offline depois que o modelo foi baixado uma vez.
 
-## Novo na 2.7.0
+> Em celular fraco, a separação por IA pode demorar alguns minutos —
+> o app mostra o progresso trecho a trecho, com estimativa de tempo
+> restante, e oferece o modo rápido (espectral) se você preferir não
+> esperar. Se a estimativa passar de ~9 minutos, ele cai sozinho para
+> o modo espectral e avisa na tela. As faixas separadas não ficam
+> salvas: ao reabrir a música em outra sessão, a separação roda de
+> novo (o modelo de IA, esse sim, fica em cache).
 
-- **Painel do admin reorganizado, sem duplicação:** 4 seções
-  minimizadas, uma embaixo da outra (clica e abre, só uma por vez):
-  **1) Métricas, 2) Eventos, 3) Cadastro, 4) Backup do banco**.
-- **Em Eventos:** **Gerar escalas automaticamente** (absorve a antiga
-  Automação), **Nova escala** e **Escalas** — subseções minimizadas,
-  sem botões duplicados nem textão.
-- **Nova escala de qualquer tipo/dia:** escolha data, nome do culto e
-  ministérios (um ou vários; vários viram um card só). Sugestão pela
-  data: sábado Freedom, domingo Louvor + Orquestra, outro dia Geral.
-- **Cadastro de nomes de culto** (Cadastro → Nomes de culto): sábado
-  Culto de Jovens, domingo Culto de Domingo, 1º domingo Culto de
-  Ceia, e Batismo/Virada/Vigília/Congresso/Consagração em qualquer
-  data. Editável; ao criar a escala o nome vem sugerido pela data,
-  dá para trocar pela lista ou digitar um novo (entra no cadastro).
-  A geração automática usa esses nomes.
-- **Modelos de mensagem WhatsApp** (Cadastro → Modelos de mensagem
-  WhatsApp): domingo (Louvor + Orquestra), sábado e genérico, no
-  formato do grupo, editáveis com variáveis ({data}, {culto},
-  {equipe}, {louvor}, {orquestra}, {bateria}, {baixo}, {violao},
-  {guitarra}, {teclado}, {link}…), pré-visualização, copiar e
-  restaurar padrão. Nomes saem **sem @** e o link da agenda é
-  configurável (cole o link do app publicado).
-- **Em Cadastro** ficam também Músicos, Instrumentos, Ministérios,
-  Padrões e Acessos (admins).
-- Nomes de culto e modelos de WhatsApp ficam salvos **neste aparelho**
-  (e no backup .json): ainda não têm tabela no Supabase, então não
-  sincronizam entre aparelhos.
+## 📲 Como instalar
 
-## Novo na 2.6.7
+- **Android / computador (Chrome, Edge):** abra o site e toque no botão
+  **“Instalar app”** na tela inicial do app (ou no ícone de instalação
+  na barra de endereço).
+- **iPhone / iPad (Safari):** toque em **Compartilhar** (quadrado com
+  seta) → **Adicionar à Tela de Início**.
 
-- **Ações do admin em barra de ícones clean:** uma barra por card/dia,
-  sempre na mesma ordem — copiar escala, WhatsApp, agenda, adicionar
-  ministério (+), editar, presença (escalas passadas), músico cancelou
-  e excluir por último, separado. Cada ícone tem tooltip/rótulo.
-  Saíram os botões escritos embaixo do card e o duplicar (o ícone de
-  copiar agora copia a escala).
-- **Músico cancelou é no dia, não por ministério:** um ícone por card;
-  escolhe músico/instrumento e substituto uma vez e vale para todos os
-  ministérios daquele culto (ex.: Louvor + Orquestra), com registro no
-  histórico de cada linha. Presença/falta também é um registro por
-  músico no dia. A visão do músico continua só com o botão escrito
-  **Adicionar ao Google Agenda**.
+Instalado, ele abre pelo ícone, em tela cheia, igual a um aplicativo.
 
-## Novo na 2.6.6
+## 🚀 Como publicar no GitHub Pages
 
-- **Sem botão de convite da agenda do admin:** removido de todas as
-  telas (inclusive o equivalente "Agenda" na lista de Eventos do
-  admin). Ficam **Copiar escala**, **Mensagem WhatsApp** e
-  **Adicionar ao Google Agenda** (este último agora também na lista de
-  Eventos e nas aprovadas da Automação).
-
-## Novo na 2.6.5
-
-- **Admin da escala mais nova para a mais antiga:** a lista de Eventos
-  do admin mostra primeiro as escalas mais novas (a visão do músico
-  continua próxima escala primeiro).
-
-## Novo na 2.6.4
-
-- **Automação mais limpa:** saiu o bloco "Como funciona"; os horários
-  padrão ficam logo abaixo de "Começar em", uma linha por dia na ordem
-  ensaio início · ensaio fim · culto início · culto fim (sábado e
-  domingo). Fim do ensaio editável; sem definir, o ensaio vai das
-  17:30 até o início do culto.
-
-## Novo na 2.6.3
-
-- **Um card por data/culto:** escalas da mesma data e do mesmo culto
-  (ex.: Culto da Virada com Orquestra + Geral, como o domingo Louvor +
-  Orquestra) aparecem num card só, com uma seção por ministério, em
-  Minhas escalas, Todas, rascunhos, pré-visualização e na lista do
-  admin; um botão Google Agenda por card. Ao criar na mesma data, o
-  editor oferece juntar no mesmo card.
-
-## Novo na 2.6.2
-
-- **Lista de músicos clean:** na escolha do nome, só o nome (sem
-  descrição de escalas/instrumentos/ministérios), mantendo as seções
-  Músicos locais × Convidados e só a etiqueta "Convidado" em amarelo.
-- **Sem opção Ícones:** músicos sempre em lista, em todo o app — um
-  filtro/controle a menos.
-- **Disponibilidade igual aos outros filtros:** chips
-  **Todos / Sábado / Domingo / Sábado e domingo**.
-- **Perfil sem bloco "Contato":** saiu a informação de que o app não
-  cadastra WhatsApp/e-mail de músico da tela do músico.
-
-## Novo na 2.6.1
-
-- **Só a etiqueta "Convidado" em amarelo.** Nome, linha/célula da
-  escala, cartão, avatar, borda, barra das métricas e imagem exportada
-  do convidado voltaram ao padrão normal, igual aos músicos locais, em
-  todas as telas (escala, seleção, listas, admin e métricas) — menos
-  poluição visual.
-
-## Novo na 2.6.0
-
-- **Todos os convidados identificados** em todas as telas — não só
-  Alison/Eliasafe (desde a 2.6.1, só a etiqueta "Convidado" é amarela).
-  A distinção interna de quem é do rodízio regular continua só para a
-  automação, sem rótulo diferente na tela.
-- **Músicos locais e Convidados separados** em duas seções, na escolha
-  do nome e em Admin → Cadastro → Músicos, com contagem de cada grupo.
-- ~~**Lista ou Ícones**~~ (removido na 2.6.2: agora é só lista).
-- **Equipe da escala em lista:** uma linha por instrumento —
-  ícone + "Bateria — Adonias" — no detalhe, em Minhas escalas, em
-  Todas, nos rascunhos e na pré-visualização. Domingo continua com
-  Louvor e Orquestra em seções separadas.
-- **Filtros múltiplos em chips:** em Todas as escalas dá para marcar
-  vários ministérios ao mesmo tempo (ex.: Louvor Domingo + Orquestra),
-  ligando/desligando nos chips, combinando com a busca e com Mostrar
-  passadas; "Todos" limpa a seleção. O mesmo padrão vale para
-  instrumento/ministério/tipo nos filtros de músicos e nas métricas.
-- **Primeiro acesso do admin simples:** usuário fixo `admin` e você cria
-  a senha na hora (criar + confirmar) — sem senha gerada para copiar.
-  Esse admin vira o super admin e cadastra os outros depois. Se já
-  existia senha antiga gerada/perdida neste aparelho, a tela de acesso
-  oferece redefinir o super admin sem apagar escalas nem músicos.
-  *(Desde a 2.7.4, isso só vale no modo local, sem banco. No site
-  público não há criar admin: é e-mail e senha do Supabase.)*
-
-## Novo na 2.5.0
-
-- **Músico só visualiza:** saíram Confirmar presença / Não posso / Pedir
-  troca e Copiar escala da tela do músico. Copiar escala e mensagem de
-  WhatsApp ficam só no admin (Admin → Eventos).
-- **Alertas só do admin:** a observação em vermelho (ex.: Eliasafe fora
-  do domingo dele) aparece só ao criar/revisar a agenda no admin.
-- **Ícones desenhados** dos instrumentos: bateria, baixo, violão,
-  guitarra, teclado e microfone (vozes).
-- **Google Agenda direto:** o botão do músico abre o Google Agenda com
-  o evento preenchido (ensaio, culto, ministério, instrumento e equipe).
-- **Domingo em duas linhas:** Louvor Domingo + Orquestra no mesmo culto,
-  juntos ao criar/editar e ao visualizar, com base compartilhada
-  (violão só no Louvor).
-- **Geral = evento especial:** ignora todas as regras; qualquer músico
-  pode tocar, sem alertas.
-- **Horários padrão:** sábado culto 19:30–21:00, domingo 18:30–20:30,
-  ensaio 17:30 nos dois — ensaio editável pelo admin/ministro em cada
-  evento. Automação já gera com esses horários.
-
-## Novo na 2.3.0
-
-- **Músico sem login, só visualização** (decisão do Tiago). A opção de
-  login de músico no Supabase continua documentada em Admin → Cadastro → Acessos (admins)
-  para o futuro, mas não é o padrão.
-- **Métricas (Admin → Métricas):** quem toca mais e quem
-  toca menos por período (este mês, este ano, últimos 90 dias ou tudo),
-  com filtro por instrumento e ministério, gráfico de barras, última vez
-  que tocou, próxima escala, % de presença e confirmações. Louvor +
-  Orquestra no mesmo domingo contam 1 culto.
-- **Cancelamento com substituto:** numa escala aprovada, “Músico
-  cancelou” registra quem cancelou, motivo e data, sugere substitutos
-  compatíveis (e aplica na outra escala do mesmo culto, se for o caso).
-  O substituto entra na escala e o histórico completo + ranking de quem
-  cancela mais ficam em Métricas. Dá para desfazer.
-- **Sem contato de músico** cadastrado em lugar nenhum.
-- **Filtros de músicos** por instrumento, ministério, tipo (músicos
-  locais / convidados) e disponibilidade, na escolha do nome
-  e no admin (múltiplos em chips desde a 2.6.0).
-- ~~Confirmação de presença com código~~ (removida na 2.5.0: músico só
-  visualiza; o histórico antigo continua no admin).
-- **Exportar o mês:** imagem PNG pronta para o grupo ou texto para
-  colar, em Admin → Eventos → Escalas.
-- **Aniversário opcional** (só dia/mês, sem ano) com lista de
-  aniversariantes em Métricas. **Tema claro/escuro/automático** no botão ◐.
-- **Segurança reforçada:**
-  leitura pública só de escala aprovada; rascunho, cancelamentos,
-  confirmações, trocas, presença e padrões só do admin no banco; escrita
-  só do admin; app recusa a chave `service_role`; textos escapados e CSP.
-
-### Ideias avaliadas
-
-Implementadas: repertório/tom,
-chegada/passagem de som, indisponibilidade pontual, troca com aprovação,
-lembrete no app + alarme no calendário, relatório mensal (imagem, texto
-e CSV), backup/exportação, falta/atraso, vozes/backing e observação do
-evento visível ao músico.
-Ficaram como sugestão (precisam de serviço externo ou poluiriam a tela):
-lembrete automático por push/WhatsApp disparado sozinho e login de
-músico (estrutura pronta no banco, desligada de propósito).
-
-## Primeiro admin (passo a passo) — só no Supabase
-
-Não existe cadastro de admin no site. O primeiro admin é criado por
-você, dono do projeto, no painel do Supabase — uma única vez:
-
-1. Entre em **supabase.com** e abra seu projeto.
-2. **SQL Editor → New query**: cole o `supabase.sql` deste pacote e
-   clique em **Run** (se já tinha rodado, rode o novo por cima: não
-   apaga escalas).
-3. **Authentication → Users → Add user**: crie **o seu usuário** com
-   seu e-mail e uma senha forte (se aparecer a opção de confirmar o
-   e-mail automaticamente, marque).
-4. **SQL Editor → New query**: rode a linha abaixo trocando
-   `SEU-EMAIL` pelo seu e-mail. É ela que te marca como
-   **super admin** no banco:
-
-   ```sql
-   insert into public.profiles (id,email,role) select id,email,'super_admin' from auth.users where email='SEU-EMAIL' on conflict (id) do update set role='super_admin', email=excluded.email;
-   ```
-
-5. **Authentication → Providers → Email**: desligue
-   **“Allow new users to sign up”**, para ninguém criar conta sozinho.
-   (Mesmo se ficasse ligado, conta nova entra sem papel de admin e não
-   edita nada — mas desligado é o certo.)
-6. **Settings → API**: copie a **Project URL** e a chave
-   **publicável** (anon public). Cole as duas na linha
-   `SUPABASE_PUBLICO` do `index.html` antes de subir no GitHub — assim
-   todo músico já abre o link vendo as escalas atualizadas, sem
-   conectar nada e sem login. Nunca cole a chave
-   secreta/`service_role`.
-7. Abra o site, toque em **Admin** e entre com **seu e-mail e senha do
-   Supabase**. Se o banco estiver vazio, **Admin → Backup do banco →
-   Enviar dados deste aparelho para o banco**.
-
-**Outro admin depois:** você cria a conta dele em
-**Authentication → Users → Add user** e, logado como super admin no
-app, marca o papel dele em **Admin → Cadastro → Acessos (admins)**
-(Atualizar usuários do Supabase → papel Admin → Salvar papel). Admin
-comum não altera papéis, e ninguém se promove sozinho.
-
-### Esqueceu a senha do admin (Supabase)
-
-A recuperação é pelo painel do Supabase: **supabase.com → seu projeto →
-Authentication → Users**, clique no seu usuário e use a opção de
-redefinir/enviar recuperação de senha. Se você entra mas o app diz que
-o login não é de admin, rode de novo a linha do passo 4 com seu
-e-mail.
-
-### Modo local (sem banco) — só no seu computador
-
-Abrindo o `index.html` como arquivo no computador (ou localhost) e sem
-banco conectado, existe um admin local deste aparelho: usuário fixo
-`admin`, você cria a senha na primeira vez e pode redefinir em
-**Admin → Redefinir super admin neste aparelho** (não apaga escalas nem
-músicos). Esse admin **não publica nada**: assim que o banco é
-conectado, ele deixa de valer e o painel só abre com e-mail e senha do
-Supabase. No site público (GitHub Pages) não há admin local.
-
-## Gerar escalas automaticamente (com aprovação)
-
-Em **Admin → Eventos → Gerar escalas automaticamente**, o app gera as escalas do período escolhido
-seguindo os padrões reais: **sábado Freedom (Culto de Jovens)**;
-**domingo Louvor + Orquestra no mesmo culto**, com a mesma base e violão
-só no Louvor; **1º domingo do mês é Culto de Ceia**. Eventos
-especiais/Geral continuam manuais e a automação pula essas datas, assim
-como qualquer data que já tenha escala.
-
-A escolha respeita instrumento, ministério, disponibilidade da semana do
-mês e horário especial, com rodízio justo pelo histórico. Tudo nasce como
-**rascunho aguardando aprovação**: o músico não vê e o envio por
-WhatsApp fica bloqueado até o admin aprovar. Só depois de aprovar
-a escala fica visível e o envio é liberado, com registro.
-
-## Publicar no GitHub Pages (uma vez)
-
-1. Crie um repositório novo no GitHub (ex.: `escala-de-musicos`).
-2. Envie os 8 arquivos deste pacote **soltos na raiz** do repositório:
+1. Crie um repositório novo e público no GitHub (por exemplo,
+   `app-de-musica`).
+2. Envie **todos os arquivos desta pasta** para a raiz do repositório:
    `index.html`, `manifest.webmanifest`, `sw.js`, `icon-192.png`,
-   `icon-512.png`, `apple-touch-icon.png`, `README.md`, `supabase.sql`.
-3. Em **Settings → Pages**, escolha **Deploy from a branch**, branch
-   `main`, pasta `/ (root)`.
-4. Antes de enviar, confira a linha `SUPABASE_PUBLICO` do `index.html`
-   preenchida com Project URL + chave publicável (passo 6 do primeiro
-   admin). Sem isso, cada visitante vê só a cópia deste aparelho.
-5. Confira no rodapé do app: **versão 2.7.4**.
+   `icon-512.png`, `apple-touch-icon.png` e este `README.md`
+   (**Add file → Upload files → Commit changes**).
+3. No repositório, abra **Settings → Pages** e, em *Build and
+   deployment*, escolha **Deploy from a branch**, branch `main` e pasta
+   `/ (root)`. Salve.
+4. Em 1–2 minutos o app estará no ar em
+   `https://SEU-USUARIO.github.io/app-de-musica/` — é esse link que você
+   divulga. Para atualizar, basta subir os arquivos novos por cima.
 
-Repositório e site públicos são visíveis para qualquer pessoa com o link:
-nomes e escalas aprovadas são a visualização do músico. Rascunhos e histórico não vão para o site — ficam no banco, só do admin.
-Não publique o backup .json.
+O app funciona em subpasta do GitHub Pages (todos os caminhos são
+relativos) e não precisa de nenhuma configuração extra.
 
-## Banco de dados próprio (Supabase, grátis) — recomendado
+## 🛠️ Tecnologia
 
-Sem o banco, o app funciona em **modo local**: cada aparelho guarda a sua
-cópia. Com o banco conectado, o músico visualiza as escalas aprovadas
-**sem login** (só visualização), e só o admin (login/senha) edita,
-aprova, copia a escala, vê alertas, cancelamentos e o histórico.
+- HTML/CSS/JavaScript em um único `index.html` (sem build para publicar)
+- PWA: `manifest.webmanifest` + service worker (casca do app em cache
+  para abrir offline; o modelo de IA tem cache próprio)
+- Separação de faixas: [HTDemucs](https://github.com/facebookresearch/demucs)
+  (modelo de 6 faixas) via
+  [ONNX Runtime Web](https://onnxruntime.ai/) — WebGPU quando disponível,
+  senão WASM — tudo no aparelho do usuário
+- Biblioteca e progresso em IndexedDB/localStorage
 
-1. Crie a conta gratuita em **supabase.com** e um projeto novo.
-2. **SQL Editor → New query**: cole `supabase.sql` e clique em **Run**.
-   Se o banco já existia, rode o novo de novo: só adiciona/ajusta o que
-   falta (papéis de admin, RLS de escrita só do admin autenticado,
-   leitura pública só de escala aprovada; não apaga escalas).
-3. Crie **o seu usuário super admin** seguindo o passo a passo
-   **Primeiro admin** acima (Authentication → Users → Add user + linha
-   que marca `super_admin` + desligar “Allow new users to sign up”).
-   Outros admins: você cria a conta no Supabase e marca o papel no app
-   (Admin → Cadastro → Acessos), logado como super admin.
-4. **Settings → API**: copie **Project URL** e a chave **publicável**
-   (anon public — nunca a secreta/`service_role`; o app recusa) e cole
-   na linha `SUPABASE_PUBLICO` do `index.html` antes de publicar.
-5. No site, toque em **Admin**, entre com e-mail e senha do Supabase e,
-   se o banco estiver vazio, clique em **Enviar dados deste aparelho
-   para o banco** (Admin → Backup do banco). Daí em diante, tudo que o
-   admin salvar publica para todos; o músico só visualiza, sem login.
+## ⚠️ Limitações conhecidas
 
-## Instalar como app
-
-- **Android (Chrome):** menu ⋮ → “Instalar app” (ou o botão no app).
-- **iPhone/iPad (Safari):** Compartilhar → “Adicionar à Tela de Início”.
-- **Computador (Chrome/Edge):** ícone de instalar na barra de endereço.
-
-Depois da primeira visita, abre mesmo sem internet, mostrando a última
-escala baixada.
-
-## Atualizar
-
-Suba os 8 arquivos novos por cima dos antigos no GitHub (com a linha
-`SUPABASE_PUBLICO` do `index.html` preenchida). Cache versionado
-(`escala-v2.7.4`): os aparelhos pegam a versão nova sozinhos e o rodapé
-mostra **versão 2.7.4**. Na 2.7.4, rode o `supabase.sql` novo uma vez
-no SQL Editor (ajusta papéis/RLS de segurança, sem apagar escalas) e
-confira se o seu usuário está como `super_admin` (passo 4 do primeiro
-admin). Nomes de culto e modelos de WhatsApp ficam no
-aparelho/backup, sem tabela nova.
-
-## Backup
-
-Admin → Backup do banco exporta/importa `.json` com tudo (inclui o
-histórico do admin — guarde como documento pessoal).
+- A primeira separação baixa ~136 MB (modelo de IA). Sem rede e sem o
+  modelo em cache, só o modo espectral aproximado fica disponível.
+- A qualidade da separação e dos acordes detectados varia com a música;
+  acordes incertos são sinalizados e a cifra é editável justamente para
+  você corrigir de ouvido. No modo espectral, vazamentos entre faixas
+  são normais — ele não identifica instrumento pelo timbre.
+- Sem WebGPU, a IA roda em WASM/CPU e pode ser lenta em celular fraco;
+  o GitHub Pages não libera multithread do WASM, então o tempo varia
+  muito por aparelho.
+- Músicas muito grandes podem ficar só na sessão atual se o aparelho não
+  tiver espaço para guardá-las na biblioteca.
+- A gravação junto depende da permissão de microfone do navegador.
